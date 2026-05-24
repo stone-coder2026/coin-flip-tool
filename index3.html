@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password Generator | Free Secure Tool</title>
+    <meta name="description" content="Free random password generator, create strong secure passwords instantly. Customizable length, no login, 100% free.">
+    <meta name="keywords" content="password generator, random password, secure password maker">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 百度统计代码 -->
+    <script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?3eb2f47bfe511c9ea3725aeae8538e21";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white p-6 rounded-2xl shadow-lg max-w-md w-full text-center">
+        <h1 class="text-2xl font-bold mb-4">Password Generator</h1>
+        <div id="pwd" class="text-xl border p-3 rounded mb-4 bg-gray-50">Click Generate</div>
+        <button onclick="gen()" class="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 mr-2">Generate</button>
+        <button onclick="copyPwd()" class="bg-black text-white px-4 py-2 rounded hover:bg-gray-700">Copy</button>
+    </div>
+    <script>
+        // 生成随机密码
+        function gen(){
+            const chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+            let pwd = "";
+            // 生成12位强密码
+            for(let i=0;i<12;i++){
+                pwd += chars[Math.floor(Math.random()*chars.length)];
+            }
+            document.getElementById("pwd").innerText = pwd;
+        }
+        // 复制密码
+        function copyPwd(){
+            navigator.clipboard.writeText(document.getElementById("pwd").innerText);
+            alert("Password Copied!");
+        }
+    </script>
+</body>
+</html>
